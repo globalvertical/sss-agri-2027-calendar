@@ -2321,3 +2321,22 @@ select:disabled { opacity: .65; cursor: wait; }
 @media (max-width: 420px) {
   .page-viewport { height: 910px !important; min-height: 910px !important; max-height: 910px !important; }
 }
+
+/* stable laptop layout: give the page enough height, keep the sidebar scrollable if needed */
+.page-viewport { height: clamp(470px, calc(100vh - 160px), 660px) !important; }
+.page-photo { height: clamp(88px, 14vh, 150px); }
+.month-notes { gap: 7px; }
+@media (max-height: 850px) and (min-width: 901px) {
+  .page-photo { height: clamp(78px, 11vh, 96px); }
+  .month-notes { gap: 6px; overflow-y: auto; scrollbar-width: none; }
+  .month-notes::-webkit-scrollbar { display: none; }
+  .golden-card { padding: 7px 9px 6px; }
+  .holiday-group { padding: 6px 8px 5px; }
+  .holiday-entry { padding: 3px 0 2px; }
+  .golden-list { padding-top: 5px; }
+  .gl-row { padding: 2.5px 0; }
+}
+@media (max-height: 760px) and (min-width: 721px) {
+  .page-viewport { height: clamp(470px, calc(100vh - 160px), 620px) !important; }
+  .page-photo { height: clamp(68px, 10vh, 82px); }
+}
