@@ -2340,3 +2340,8 @@ select:disabled { opacity: .65; cursor: wait; }
   .page-viewport { height: clamp(470px, calc(100vh - 160px), 620px) !important; }
   .page-photo { height: clamp(68px, 10vh, 82px); }
 }
+
+@media (max-width: 720px) {
+  .page-photo { height: 76px !important; }
+  .month-notes { gap: 6px; }
+}
