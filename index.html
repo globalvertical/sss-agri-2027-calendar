@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F4EFE4">
+  <meta name="description" content="The Landing Calendar 2027 — a page-turn shipping calendar for Australian agri imports. SSS Agri Import Pty Ltd × Global Vertical.">
+  <title>The Landing Calendar 2027 — SSS Agri Import × Global Vertical</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2317241E'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='30' fill='%23F4EFE4'%3E27%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip-link" href="#calendarStage">Skip to the calendar</a>
+
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="The Landing Calendar 2027 — back to top">
+      <img src="assets/img/global-vertical.png" alt="Global Vertical" width="94" height="34">
+      <span class="brand-divider" aria-hidden="true"></span>
+      <span class="brand-name">The Landing Calendar<sup>2027</sup></span>
+    </a>
+
+    <div class="topbar-meta">
+      <span>China → Australia East Coast</span>
+      <span>SSS Agri Import Pty Ltd</span>
+    </div>
+
+    <div class="topbar-actions">
+      <button class="quiet-btn" type="button" id="openData">Data notes</button>
+      <button class="print-btn" type="button" id="printBtn">
+        Print
+        <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 13.5V16h10v-2.5M9 2v9M5.5 7.5 9 11l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="app">
+    <section class="control-bar" aria-label="Route and cargo controls">
+      <div class="control">
+        <label for="originSelect">From</label>
+        <div class="select-wrap">
+          <select id="originSelect"></select>
+          <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
+        </div>
+      </div>
+
+      <span class="control-arrow" aria-hidden="true">→</span>
+
+      <div class="control">
+        <label for="destSelect">To</label>
+        <div class="select-wrap">
+          <select id="destSelect"></select>
+          <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
+        </div>
+      </div>
+
+      <div class="control">
+        <label for="productSelect">Cargo</label>
+        <div class="select-wrap">
+          <select id="productSelect"></select>
+          <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
+        </div>
+      </div>
+
+      <div class="transit">
+        <span>Transit</span>
+        <strong id="transitValue">31 days</strong>
+        <small id="transitWorst">allow 41</small>
+      </div>
+    </section>
+
+    <section class="calendar-stage" id="calendarStage" aria-label="2027 shipping calendar">
+      <button class="page-arrow page-arrow--prev" type="button" id="prevBtn" aria-label="Previous month">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
+      </button>
+
+      <div class="calendar-frame">
+        <div class="calendar-object" id="calendarObject">
+          <div class="binding" aria-hidden="true">
+            <span class="binding-year">2027</span>
+            <span class="binding-title">The Landing Calendar</span>
+            <span class="binding-meta">China → Australia East Coast</span>
+            <span class="rings"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </div>
+
+          <div class="page-viewport" id="pageViewport">
+            <div class="calendar-page" id="underPage" aria-hidden="true"></div>
+            <div class="calendar-page" id="currentPage" aria-live="polite"></div>
+
+            <div class="flip-layer" id="flipLayer" aria-hidden="true" hidden>
+              <div class="flip-card">
+                <div class="flip-face flip-face--front"></div>
+                <div class="flip-face flip-face--back"><span>2027</span></div>
+                <div class="flip-shade"></div>
+              </div>
+            </div>
+
+            <button class="page-corner" type="button" id="pageCorner" aria-label="Turn to the next month"></button>
+          </div>
+        </div>
+      </div>
+
+      <button class="page-arrow page-arrow--next" type="button" id="nextBtn" aria-label="Next month">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
+      </button>
+    </section>
+
+    <div class="month-rail-wrap">
+      <div class="month-rail" id="monthRail" role="tablist" aria-label="Month pages"></div>
+    </div>
+
+    <div class="stage-meta">
+      <p><span class="mono">Golden windows · 2027</span> <strong id="goldenWindows">Feb · Apr · Aug</strong></p>
+      <p class="stage-hint">← → to turn the page <span aria-hidden="true">·</span> swipe on mobile</p>
+    </div>
+
+    <section class="fine-print">
+      <p>Planning benchmarks, not a quotation. 2027 Chinese and Australian public holidays are marked on each page.</p>
+      <button class="text-btn" type="button" id="openDataBottom">Read the data notes <span aria-hidden="true">↗</span></button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Prepared for <strong>SSS AGRI IMPORT PTY LTD</strong> · ABN 29 686 788 938</p>
+    <p>China–Australia freight atelier · <strong>Global Vertical</strong></p>
+    <p class="footer-note">Indicative planning only. Rates, transit and holiday arrangements can change. Confirm before booking.</p>
+  </footer>
+
+  <dialog class="data-dialog" id="dataDialog" aria-labelledby="dataTitle">
+    <div class="data-inner">
+      <div class="data-top">
+        <div>
+          <p class="eyebrow">Data notes</p>
+          <h2 id="dataTitle">Where the <em>calendar</em> comes from.</h2>
+        </div>
+        <button class="dialog-close" type="button" id="closeData" aria-label="Close data notes">Close</button>
+      </div>
+      <div class="data-body">
+        <div class="data-copy">
+          <h3>The method</h3>
+          <p>Each 2027 month is scored on three signals: the 2026 all-in rate benchmark, the seasonal fit of the projected arrival month, and calendar clearance around both countries’ public holidays. The result is a planning signal, not a forecast.</p>
+          <p>Rates are built from carrier-published GRIs, PSS and rate restorations, triangulated with monthly market checks. Cargo flow is China customs monthly export value to Australia, folded into the score as a demand-pressure adjustment. Golden windows are the three highest-scoring months for the selected route and cargo. Tianjin transit is a planning estimate pending the confirmed carrier schedule.</p>
+          <h3>What this is not</h3>
+          <p>It is not a quotation, a space guarantee or a promise of transit. Rates move weekly. Confirm the sailing, equipment, all-in price and biosecurity requirements before booking.</p>
+          <p class="data-meta">Data through 1 December 2026. 2027 holiday dates verified against the State Council of China and the Queensland, New South Wales and Victorian governments, plus the Royal Queensland Show. Photography via Pexels, used under the free Pexels license.</p>
+        </div>
+        <div class="data-sources">
+          <h3>Source ledger</h3>
+          <div class="source-group">
+            <h4>Carrier notices</h4>
+            <a href="https://www.anl.com.au/news/3520/asia-to-australia-rate-restoration" target="_blank" rel="noopener">ANL — rate restoration, 15 May 2026 ↗</a>
+            <a href="https://www.anl.com.sg/news/3609/asia-to-australia-rate-restoration" target="_blank" rel="noopener">ANL — rate restoration, 15 July 2026 ↗</a>
+            <a href="https://www.anl.com.au/local/australia/news/900/north-east-asia-to-australia-rate-restoration" target="_blank" rel="noopener">ANL — rate restoration, 1 November 2026 ↗</a>
+            <a href="https://www.maersk.com.cn/fr-fr/news/articles/2026/05/22/maersk-qilin-service-china-australia-launch" target="_blank" rel="noopener">Maersk — Qilin service, from 24 July 2026 ↗</a>
+            <a href="https://campaigns.maersk.com/ja-jp/news/articles/2026/10/01/peak-season-surcharge-asia-to-oceania" target="_blank" rel="noopener">Maersk — PSS Asia–Oceania, 1 November 2026 ↗</a>
+            <a href="https://www.worldports.org/hapag-lloyd-applies-new-pss-from-far-east-to-australia/" target="_blank" rel="noopener">Hapag-Lloyd — PSS, 22 August 2026 ↗</a>
+            <a href="https://www.chrobinson.jp/zh-cn/chrglobal/resources/insights-and-advisories/client-advisories/2026q4/10-09-26-client-advisory-gri-asia-oceania/" target="_blank" rel="noopener">MSC — GRI, 20 October 2026 ↗</a>
+            <a href="https://www.worldports.org/cosco-shipping-holdings-launches-upgraded-a3x-east-australia-service/" target="_blank" rel="noopener">COSCO — A3X service upgrade ↗</a>
+          </div>
+          <div class="source-group">
+            <h4>Market &amp; cargo flow</h4>
+            <a href="https://info.oceania.kln.com/customer-advisory/fcl-shipping-rates-from-china-to-australia-july-2026-outlook" target="_blank" rel="noopener">KLN — China–Australia rates, July 2026 ↗</a>
+            <a href="https://info.oceania.kln.com/customer-advisory/fcl-shipping-rates-from-china-to-australia-september-2026-outlook" target="_blank" rel="noopener">KLN — rates &amp; transit times, September 2026 ↗</a>
+            <a href="https://info.oceania.kln.com/customer-advisory/fcl-shipping-rates-from-china-to-australia-october-2026-outlook" target="_blank" rel="noopener">KLN — rates, October 2026 ↗</a>
+            <a href="https://www.gotohui.com/trade/list/191970.html" target="_blank" rel="noopener">GACC country table, October 2026 ↗</a>
+          </div>
+          <div class="source-group">
+            <h4>Calendar</h4>
+            <a href="https://www.gov.cn/zhengce/zhengceku/202611/content_7085102.htm" target="_blank" rel="noopener">State Council of China — 2027 holidays ↗</a>
+            <a href="https://www.qld.gov.au/recreation/travel/holidays/public" target="_blank" rel="noopener">Queensland Government — 2027 holidays ↗</a>
+            <a href="https://www.nsw.gov.au/about-nsw/public-holidays" target="_blank" rel="noopener">NSW Government — 2027 holidays ↗</a>
+            <a href="https://business.vic.gov.au/business-information/public-holidays" target="_blank" rel="noopener">Victorian Government — 2027 holidays ↗</a>
+            <a href="https://www.ekka.com.au/dates/" target="_blank" rel="noopener">Royal Queensland Show — 2027 dates ↗</a>
+            <a href="https://abr.business.gov.au/ABN/View?abn=29686788938" target="_blank" rel="noopener">ABR — SSS Agri Import Pty Ltd ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
